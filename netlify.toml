@@ -1,0 +1,4 @@
+# Next.js uses output: 'export'. Only publish the complete static site.
+[build]
+  command = "npm run build && test -s out/index.html && test -s out/booking.html"
+  publish = "out"
