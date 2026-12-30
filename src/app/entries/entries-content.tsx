@@ -39,7 +39,7 @@ const entries = [
     date: "October 12, 2024",
     excerpt:
       "First time doing a backhaul? Here's everything you need to know — from what to bring, where to meet, how long the paddle takes, and what you'll see along the way through Horseshoe Bend.",
-    image: "/images/original/paddleboard-canyon.jpg",
+    image: "/images/original/backhaul-shuttle.jpeg",
     slug: "backhaul-shuttle-guide",
   },
 ];
