@@ -190,11 +190,84 @@ body {
   html { scroll-behavior: auto }
   .water-shimmer { animation: none }
 }
+
+/* Keep the complete navigation on one line above the compact breakpoint. */
+:root { --nav-height: 76px }
+html { scroll-padding-top: var(--nav-height) }
+.river-nav, .mobile-links {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: #0b1927;
+  border-bottom: 1px solid #ffffff21;
+  color: var(--warm-cream);
+}
+.river-row, .river-actions, .river-links, .river-call, .river-reserve, .river-brand {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.river-row {
+  height: var(--nav-height);
+  justify-content: space-between;
+  padding: 0 clamp(20px, 3vw, 54px);
+  margin: auto;
+  max-width: 1536px;
+  gap: 18px;
+}
+.river-brand { flex: none }
+.river-brand img { width: 92px; height: auto; border-radius: 5px }
+.river-links { gap: clamp(16px, 1.55vw, 28px); font-size: clamp(14px, 1.06vw, 16px); font-weight: 600 }
+.river-links a { padding-block: 14px; transition: color .2s ease }
+.river-links a:is(:hover,[aria-current]), .river-call:hover { color: #ffc17e }
+.river-actions { gap: clamp(16px, 1.6vw, 26px) }
+.river-call, .river-reserve { justify-content: center; gap: 8px; font-size: 15px; font-weight: 600 }
+.river-call svg { color: #ffc17e }
+.river-reserve { min-height: 44px; padding: 0 19px; background: #f1a356; color: #0b1927; font-weight: 700; border-radius: 5px }
+.river-reserve:hover { background: #ffc17e }
+.river-actions button { display: none }
+.river-nav :focus-visible, .mobile-links :focus-visible, .river-hero :focus-visible { outline: 3px solid #ffca90; outline-offset: 3px }
+.mobile-links { z-index: 45; top: var(--nav-height); bottom: 0; overflow-y: auto; overscroll-behavior: contain }
+.river-menu-inner { max-width: 600px; padding: 0 24px 32px; margin: auto }
+.river-menu-inner p { color: #ffc17e; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; margin: 26px 0 6px }
+.river-menu-inner div > a { display: flex; align-items: center; justify-content: space-between; min-height: clamp(46px, 6.5svh, 60px); border-bottom: 1px solid #ffffff21; font-size: 18px; font-weight: 500 }
+.river-menu-inner div > a svg { color: #cda884 }
+.river-menu-inner div > a:is(:hover,[aria-current]) { color: #ffc17e }
+.river-menu-inner .river-call { margin-top: 24px; min-height: 50px; border: 1px solid #ffffff4d; border-radius: 5px; font-size: 17px }
+@media (max-width: 1151.98px) {
+  .river-links { display: none }
+  .river-actions button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff42; border-radius: 5px; cursor: pointer }
+  .river-actions button[aria-expanded="true"] { background: #ffffff1c }
+}
 @media (max-width: 639px) {
-  .river-hero .hero-logo { margin-bottom: 1.25rem; justify-content: center }
-  .river-hero .hero-sub { margin-bottom: 1.75rem }
-  .river-hero h1 { margin-bottom: 1rem }
-  .river-hero .hero-sub + div { margin-bottom: 2.25rem }
-  .river-hero .hero-cta { padding-inline: 1rem }
-  .river-hero .hero-stat { width: calc(50% - 2rem) }
+  :root { --nav-height: 68px }
+  .river-row { padding: 0 16px; gap: 8px }
+  .river-brand img { width: 78px }
+  .river-actions { gap: 10px }
+  .river-actions .river-call { display: none }
+  .river-reserve { padding: 0 13px; font-size: 14px; gap: 5px }
+}
+.river-hero { padding-top: calc(var(--nav-height) + 3rem); padding-bottom: 4.5rem }
+.river-location {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  color: #ffe0b8; font-weight: 600; font-size: 12px; letter-spacing: .22em;
+  text-transform: uppercase; margin-bottom: 24px;
+}
+.river-location::before, .river-location::after { content: ""; height: 1px; width: 38px; background: #ffbf7b }
+.river-hero .hero-cta { border-radius: 5px; font-size: 14px; font-weight: 700; letter-spacing: .08em; min-height: 52px; padding: 14px 32px }
+.river-hero .hero-cta[href^="tel"] { background: #09142266; border-color: #ffffff80 }
+.river-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); max-width: 820px; margin-inline: auto; padding-top: 24px; border-top: 1px solid #ffffff40 }
+.hero-stat + .hero-stat { border-left: 1px solid #ffffff30 }
+.hero-stat span:first-child { font-size: 12px; letter-spacing: .13em; font-weight: 600 }
+@media (max-width: 639px) {
+  .river-hero { padding-top: 104px; padding-bottom: 56px }
+  .river-location { font-size: 10px; gap: 10px; letter-spacing: .15em }
+  .river-location::before,.river-location::after { width: 20px }
+  .river-hero .hero-sub { margin-bottom: 24px; line-height: 1.6 }
+  .river-hero h1 { margin-bottom: 20px }
+  .river-hero .hero-sub + div { margin-bottom: 28px }
+  .river-stats { grid-template-columns: 1fr 1fr; row-gap: 16px; padding-top: 20px }
+  .hero-stat:nth-child(odd) { border-left: none }
+  .hero-stat span:first-child { font-size: 10px; letter-spacing: .1em; margin-bottom: 3px }
+  .hero-stat span:last-child { font-size: 16px }
 }
