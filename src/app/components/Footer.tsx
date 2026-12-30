@@ -96,8 +96,8 @@ export default function Footer() {
           </span>
         </div>
         <div className="mt-6 text-center">
-          <a href="https://advancedmarketing.co" target="_blank" rel="noopener noreferrer" className="text-cool-white/50 text-xs font-light hover:text-sandstone transition-colors">
-            Website Design and Online Marketing by Advanced Marketing
+          <a href="https://adventureguidemedia.com/websites-fishing-guides" target="_blank" rel="nofollow noopener noreferrer" className="text-cool-white/80 text-xs font-light underline underline-offset-4 hover:text-sandstone transition-colors">
+            Fishing Guide Web Design and Marketing by Adventure Guide Media
           </a>
         </div>
       </div>
