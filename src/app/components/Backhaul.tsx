@@ -1,61 +1,9 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { Zap, ArrowUp, ArrowDown, Anchor } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Backhaul() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".bh-heading",
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".bh-heading", start: "top 85%" },
-        }
-      );
-
-      gsap.fromTo(
-        ".bh-card",
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".bh-cards", start: "top 80%" },
-        }
-      );
-
-      gsap.fromTo(
-        ".bh-image",
-        { scale: 1.1, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 1.2,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".bh-image", start: "top 80%" },
-        }
-      );
-    },
-    { scope: ref }
-  );
-
   return (
-    <section id="backhaul" ref={ref} className="relative py-32 md:py-44 overflow-hidden">
+    <section id="backhaul" className="relative py-32 md:py-44 overflow-hidden">
       <div className="absolute inset-0 canyon-texture opacity-50" />
       <div className="absolute top-1/3 right-0 w-[500px] h-[500px] rounded-full bg-river-teal/[0.04] blur-[150px]" />
 
@@ -132,7 +80,7 @@ export default function Backhaul() {
               alt="Jet boat backhaul shuttle with kayaks on the Colorado River"
               fill
               className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 94vw, (max-width: 1280px) 46vw, 560px"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-canyon-deep/60 via-transparent to-canyon-deep/20" />
             <div className="absolute bottom-0 left-0 right-0 p-6">

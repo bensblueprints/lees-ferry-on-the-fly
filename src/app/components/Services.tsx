@@ -1,13 +1,5 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { Ship, Fish, Anchor, ArrowRight } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const services = [
   {
@@ -61,40 +53,8 @@ const services = [
 ];
 
 export default function Services() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".svc-heading",
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".svc-heading", start: "top 85%" },
-        }
-      );
-
-      gsap.fromTo(
-        ".svc-card",
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          stagger: 0.15,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".svc-grid", start: "top 82%" },
-        }
-      );
-    },
-    { scope: ref }
-  );
-
   return (
-    <section id="services" ref={ref} className="relative py-32 md:py-44 warm-section overflow-hidden">
+    <section id="services" className="relative py-32 md:py-44 warm-section overflow-hidden">
       <div className="absolute inset-0 canyon-texture opacity-30" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-20">

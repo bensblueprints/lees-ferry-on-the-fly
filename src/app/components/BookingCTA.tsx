@@ -1,47 +1,9 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { Phone, Mail, MapPin, Clock, AlertTriangle } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function BookingCTA() {
-  const ref = useRef<HTMLDivElement>(null);
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".book-heading",
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".book-heading", start: "top 85%" },
-        }
-      );
-      gsap.fromTo(
-        ".book-content",
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".book-content", start: "top 85%" },
-        }
-      );
-    },
-    { scope: ref }
-  );
-
-  return (
-    <section id="booking" ref={ref} className="relative py-32 md:py-44 overflow-hidden">
+return (
+    <section id="booking" className="relative py-32 md:py-44 overflow-hidden">
       {/* Background image accent */}
       <div className="absolute inset-0">
         <Image

@@ -1,47 +1,8 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Phone, Utensils, Bed, ExternalLink, Star } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Lodging() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".lodge-heading",
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".lodge-heading", start: "top 85%" },
-        }
-      );
-      gsap.fromTo(
-        ".lodge-card",
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".lodge-cards", start: "top 82%" },
-        }
-      );
-    },
-    { scope: ref }
-  );
-
   return (
-    <section id="lodging" ref={ref} className="relative py-32 md:py-44 overflow-hidden">
+    <section id="lodging" className="relative py-32 md:py-44 overflow-hidden">
       <div className="absolute inset-0 canyon-texture opacity-30" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-20">

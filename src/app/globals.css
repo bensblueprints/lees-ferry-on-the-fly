@@ -164,3 +164,37 @@ body {
 .faq-answer > div {
   overflow: hidden;
 }
+
+/* No blocking JavaScript, layout reads or delayed visibility for the hero. */
+@keyframes arrive {
+  from { opacity: .2; translate: 0 24px }
+  to { opacity: 1; translate: 0 0 }
+}
+@keyframes scroll-hint { 50% { translate: -50% 8px } }
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-links:not([hidden]) { animation: arrive .22s ease-out }
+  .scroll-hint { animation: scroll-hint 2.5s ease-in-out infinite }
+  .gal-item { transition: scale .45s ease-out }
+  .gal-item:hover { scale: .98 }
+  @supports (animation-timeline: view()) {
+    :is(.bh-card,.bh-image,.svc-card,.gal-item,.cap-image,.cap-content,
+        .lodge-card,.hiw-step,.faq-item,.book-content,.gear-card,
+        .guide-content,.entry-card,.lodging-card) {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .water-shimmer { animation: none }
+}
+@media (max-width: 639px) {
+  .river-hero .hero-logo { margin-bottom: 1.25rem; justify-content: center }
+  .river-hero .hero-sub { margin-bottom: 1.75rem }
+  .river-hero h1 { margin-bottom: 1rem }
+  .river-hero .hero-sub + div { margin-bottom: 2.25rem }
+  .river-hero .hero-cta { padding-inline: 1rem }
+  .river-hero .hero-stat { width: calc(50% - 2rem) }
+}

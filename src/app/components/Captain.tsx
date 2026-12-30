@@ -1,48 +1,9 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { Phone, Compass, Shield, Heart } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Captain() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".cap-content",
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".cap-content", start: "top 85%" },
-        }
-      );
-      gsap.fromTo(
-        ".cap-image",
-        { x: 50, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".cap-image", start: "top 80%" },
-        }
-      );
-    },
-    { scope: ref }
-  );
-
   return (
-    <section id="guide" ref={ref} className="relative py-32 md:py-44 warm-section overflow-hidden">
+    <section id="guide" className="relative py-32 md:py-44 warm-section overflow-hidden">
       <div className="absolute inset-0 canyon-texture opacity-40" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[400px] rounded-full bg-sandstone/[0.03] blur-[180px]" />
 

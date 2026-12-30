@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import Image from "next/image";
 
@@ -24,6 +23,7 @@ const PEEKPRO_URL =
 export default function Navigation() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -33,7 +33,27 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const close = () => setMobileOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        toggle.current?.focus();
+      }
+    };
+    const behind = document.querySelectorAll<HTMLElement>("body > main, body > footer");
+    behind.forEach(el => { el.inert = true; });
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", close);
+    return () => {
+      behind.forEach(el => { el.inert = false; });
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", close);
+    };
   }, [mobileOpen]);
 
   const handleNav = (href: string) => {
@@ -51,10 +71,7 @@ export default function Navigation() {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      <nav aria-label="Main navigation"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? "bg-canyon-deep/95 backdrop-blur-xl border-b border-sandstone/10 shadow-2xl shadow-black/20"
@@ -66,6 +83,7 @@ export default function Navigation() {
           <Link
             href="/"
             onClick={(e) => {
+              setMobileOpen(false);
               if (pathname === "/") {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: "smooth" });
@@ -124,42 +142,35 @@ export default function Navigation() {
 
           {/* Mobile toggle */}
           <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="xl:hidden relative z-10 text-cool-white"
+            ref={toggle}
+            type="button"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMobileOpen(open => !open)}
+            className="xl:hidden relative z-10 text-cool-white grid place-items-center w-11 h-11"
           >
-            {mobileOpen ? <X size={26} /> : <Menu size={26} />}
+            {mobileOpen ? <X aria-hidden="true" size={26} /> : <Menu aria-hidden="true" size={26} />}
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile overlay */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-40 bg-canyon-deep/[0.98] backdrop-blur-2xl flex flex-col items-center justify-center gap-7"
-          >
-            {navLinks.map((l, i) => (
-              <motion.button
+      <nav id="mobile-menu" aria-label="Mobile navigation" hidden={!mobileOpen}
+        className="mobile-links fixed inset-0 z-40 bg-canyon-deep/[0.98] backdrop-blur-2xl overflow-y-auto"
+      >
+        <div className="flex min-h-full flex-col items-center justify-center gap-5 pt-24 pb-8">
+            {navLinks.map((l) => (
+              <button
                 key={l.href}
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ delay: i * 0.06, duration: 0.35 }}
                 onClick={() => handleNav(l.href)}
                 className="text-xl tracking-[0.12em] uppercase text-cool-white/90 hover:text-sandstone font-light"
               >
                 {l.label}
-              </motion.button>
+              </button>
             ))}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.35 }}
-              className="mt-8 flex flex-col items-center gap-5"
+            <div
+              className="mt-4 flex flex-col items-center gap-5"
             >
               <a
                 href="tel:+19283804504"
@@ -176,10 +187,9 @@ export default function Navigation() {
               >
                 Book Now
               </a>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+        </div>
+      </nav>
     </>
   );
 }

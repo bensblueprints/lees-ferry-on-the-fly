@@ -1,13 +1,4 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
 import Image from "next/image";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const photos = [
   {
@@ -83,40 +74,8 @@ const photos = [
 ];
 
 export default function Gallery() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".gal-heading",
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".gal-heading", start: "top 85%" },
-        }
-      );
-
-      gsap.fromTo(
-        ".gal-item",
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".gal-grid", start: "top 82%" },
-        }
-      );
-    },
-    { scope: ref }
-  );
-
   return (
-    <section id="gallery" ref={ref} className="relative py-32 md:py-44 overflow-hidden">
+    <section id="gallery" className="relative py-32 md:py-44 overflow-hidden">
       <div className="absolute inset-0 canyon-texture opacity-30" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-20">
@@ -138,10 +97,8 @@ export default function Gallery() {
         {/* Photo grid */}
         <div className="gal-grid grid grid-cols-2 md:grid-cols-4 gap-2 auto-rows-[200px] md:auto-rows-[260px]">
           {photos.map((photo) => (
-            <motion.div
+            <div
               key={photo.src}
-              whileHover={{ scale: 0.98 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className={`gal-item group relative overflow-hidden cursor-pointer ${photo.span}`}
             >
               <Image
@@ -149,7 +106,7 @@ export default function Gallery() {
                 alt={photo.alt}
                 fill
                 className="object-cover group-hover:scale-110 transition-transform duration-[1.2s] ease-out"
-                sizes="(max-width: 768px) 50vw, 25vw"
+                sizes={photo.span ? "(max-width: 767px) 100vw, 50vw" : "(max-width: 767px) 50vw, 25vw"}
               />
 
               {/* Dark overlay on hover */}
@@ -169,7 +126,7 @@ export default function Gallery() {
               {/* Corner frames */}
               <div className="absolute top-3 left-3 w-5 h-5 border-t border-l border-sandstone/0 group-hover:border-sandstone/40 transition-all duration-400" />
               <div className="absolute bottom-3 right-3 w-5 h-5 border-b border-r border-sandstone/0 group-hover:border-sandstone/40 transition-all duration-400" />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

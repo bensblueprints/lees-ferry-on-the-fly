@@ -1,13 +1,5 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { Ship, Wrench, Fish, Feather } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const gearItems = [
   {
@@ -65,39 +57,8 @@ const gearItems = [
 ];
 
 export default function BoatGearContent() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".gear-heading",
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".gear-heading", start: "top 85%" },
-        }
-      );
-      gsap.fromTo(
-        ".gear-card",
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".gear-grid", start: "top 82%" },
-        }
-      );
-    },
-    { scope: ref }
-  );
-
   return (
-    <main ref={ref} className="relative pt-[76px]">
+    <main className="relative pt-[76px]">
       {/* Page Header */}
       <section className="relative py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0">

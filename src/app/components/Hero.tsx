@@ -1,76 +1,21 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { motion } from "framer-motion";
 import { ChevronDown, Phone } from "lucide-react";
 import Image from "next/image";
+import DesktopRiver from "./DesktopRiver";
 
 export default function Hero() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const tl = gsap.timeline({
-        defaults: { ease: "power4.out" },
-        delay: 0.3,
-      });
-
-      tl.fromTo(
-        ".hero-logo",
-        { scale: 0.8, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1 }
-      )
-        .fromTo(
-          ".hero-line",
-          { y: 60, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9, stagger: 0.12 },
-          "-=0.5"
-        )
-        .fromTo(
-          ".hero-sub",
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8 },
-          "-=0.4"
-        )
-        .fromTo(
-          ".hero-cta",
-          { y: 25, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, stagger: 0.1 },
-          "-=0.3"
-        )
-        .fromTo(
-          ".hero-stat",
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.5, stagger: 0.08 },
-          "-=0.2"
-        );
-    },
-    { scope: containerRef }
-  );
-
   return (
-    <section ref={containerRef} className="relative h-screen min-h-[700px] flex flex-col justify-center overflow-hidden">
+    <section className="river-hero relative min-h-[max(700px,100svh)] pt-24 pb-16 flex flex-col justify-center overflow-hidden">
       {/* Video Background with image fallback */}
       <div className="absolute inset-0">
         <Image
           src="/images/original/drone-aerial-river.jpg"
           alt="Colorado River at Lees Ferry"
           fill
-          priority
+          loading="eager"
           className="object-cover"
           sizes="100vw"
         />
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/images/river-adventure.mp4" type="video/mp4" />
-        </video>
+        <DesktopRiver />
       </div>
 
       {/* Stronger overlay for readable text */}
@@ -87,8 +32,11 @@ export default function Hero() {
           <Image
             src="/images/logo.png"
             alt="Lees Ferry On The Fly"
-            width={320}
-            height={180}
+            width={300}
+            height={201}
+            sizes="(min-width: 768px) 300px, 220px"
+            loading="eager"
+            fetchPriority="high"
             className="w-[220px] md:w-[300px] h-auto object-contain drop-shadow-2xl"
           />
         </div>
@@ -150,13 +98,10 @@ export default function Hero() {
       </div>
 
       {/* Scroll hint */}
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
+      <div aria-hidden="true" className="scroll-hint absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
       >
         <ChevronDown className="text-sandstone/40" size={26} />
-      </motion.div>
+      </div>
     </section>
   );
 }

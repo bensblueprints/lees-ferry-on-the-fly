@@ -1,13 +1,5 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { MapPin, Phone, Utensils, ExternalLink } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const lodging = [
   {
@@ -50,39 +42,8 @@ const dining = [
 ];
 
 export default function LodgingContent() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".lodging-heading",
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".lodging-heading", start: "top 85%" },
-        }
-      );
-      gsap.fromTo(
-        ".lodging-card",
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".lodging-grid", start: "top 82%" },
-        }
-      );
-    },
-    { scope: ref }
-  );
-
   return (
-    <main ref={ref} className="relative pt-[76px]">
+    <main className="relative pt-[76px]">
       {/* Hero */}
       <section className="relative py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0">

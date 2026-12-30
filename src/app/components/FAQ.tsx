@@ -1,12 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const faqs = [
   {
@@ -56,41 +51,9 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  const ref = useRef<HTMLDivElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".faq-heading",
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".faq-heading", start: "top 85%" },
-        }
-      );
-
-      gsap.fromTo(
-        ".faq-item",
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.07,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".faq-list", start: "top 82%" },
-        }
-      );
-    },
-    { scope: ref }
-  );
-
   return (
-    <section id="faq" ref={ref} className="relative py-32 md:py-44 warm-section overflow-hidden">
+    <section id="faq" className="relative py-32 md:py-44 warm-section overflow-hidden">
       <div className="absolute inset-0 canyon-texture opacity-30" />
 
       <div className="relative z-10 max-w-3xl mx-auto px-6 sm:px-10 lg:px-20">
@@ -115,6 +78,9 @@ export default function FAQ() {
                 className="faq-item border-b border-cool-white/[0.06] last:border-b-0"
               >
                 <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`answer-${i}`}
                   onClick={() => setOpenIndex(isOpen ? null : i)}
                   className="w-full flex items-center justify-between py-7 text-left group"
                 >
@@ -133,7 +99,7 @@ export default function FAQ() {
                     )}
                   </span>
                 </button>
-                <div className={`faq-answer ${isOpen ? "open" : ""}`}>
+                <div id={`answer-${i}`} aria-hidden={!isOpen} className={`faq-answer ${isOpen ? "open" : ""}`}>
                   <div>
                     <p className="text-warm-cream font-normal text-lg leading-relaxed pb-7 pr-12">
                       {faq.a}
